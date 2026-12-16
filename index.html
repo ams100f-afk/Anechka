@@ -33,14 +33,14 @@
     background: rgba(255, 255, 255, 0.90);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-    padding: 25px 20px; border-radius: 30px;
+    padding: 22px 16px; border-radius: 30px;
     box-shadow: 0 12px 35px rgba(255, 105, 180, 0.35);
-    max-width: 420px; width: 90%; border: 4px solid #ff85a2;
+    max-width: 460px; width: 94%; border: 4px solid #ff85a2;
     animation: popIn 0.5s ease;
   }
   @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  h1 { color: #ff477e; font-size: 28px; margin: 0 0 10px; }
-  p { color: #555; font-size: 17px; line-height: 1.4; margin: 10px 0; }
+  h1 { color: #ff477e; font-size: 26px; margin: 0 0 8px; }
+  p { color: #555; font-size: 16px; line-height: 1.4; margin: 8px 0; }
   .btn {
     background: linear-gradient(45deg, #ff477e, #ff85a2);
     color: white; border: none; padding: 15px 30px;
@@ -51,6 +51,16 @@
     display: inline-block;
   }
   .btn:active { transform: scale(0.95); }
+  .btn-secondary {
+    background: linear-gradient(45deg, #ffbe0b, #fb8500);
+    color: white; border: none; padding: 12px 24px;
+    font-size: 17px; font-weight: bold; border-radius: 50px;
+    cursor: pointer; margin-top: 10px;
+    box-shadow: 0 5px 12px rgba(251, 133, 0, 0.35);
+    transition: transform 0.15s;
+    display: inline-block;
+  }
+  .btn-secondary:active { transform: scale(0.95); }
   .btn-photo {
     background: #fff0f5;
     color: #d6336c;
@@ -73,6 +83,194 @@
     font-weight: bold; color: #ff477e; border: 2px solid #ff85a2;
     display: none; white-space: nowrap;
   }
+
+  /* Барабанная установка: 3 барабана + тарелка с яркой подсветкой при ударе */
+  .drum-kit {
+    margin: 10px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .cymbal-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .cymbal-pad {
+    width: 128px;
+    height: 62px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .cymbal-disc {
+    width: 124px;
+    height: 36px;
+    background: radial-gradient(ellipse at center, #fff3b0 15%, #ffd166 55%, #f4a261 100%);
+    border-radius: 50%;
+    border: 3px solid #e09f3e;
+    box-shadow: 0 5px 12px rgba(224, 159, 62, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    z-index: 2;
+    transition: box-shadow 0.15s ease, filter 0.15s ease, background 0.15s ease;
+  }
+  .cymbal-pad.glow .cymbal-disc {
+    background: radial-gradient(ellipse at center, #ffffff 25%, #ffe66d 65%, #ffbe0b 100%);
+    box-shadow: 0 0 22px 8px rgba(255, 214, 10, 0.9), 0 0 42px 14px rgba(255, 190, 11, 0.55);
+    filter: brightness(1.22);
+    border-color: #fff3b0;
+  }
+  .cymbal-stand {
+    width: 6px;
+    height: 24px;
+    background: linear-gradient(90deg, #adb5bd, #dee2e6, #adb5bd);
+    border-radius: 0 0 4px 4px;
+    margin-top: -2px;
+  }
+  @keyframes cymbalWobble {
+    0% { transform: rotate(0deg) scale(0.95); }
+    25% { transform: rotate(-10deg) scale(1.03); }
+    50% { transform: rotate(8deg) scale(1.02); }
+    75% { transform: rotate(-4deg); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  .cymbal-ringing {
+    animation: cymbalWobble 0.35s ease;
+  }
+
+  .drums-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    width: 100%;
+  }
+  .drum-pad {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+  }
+  .drum-pad.side {
+    width: 102px;
+    height: 98px;
+  }
+  .drum-pad.center {
+    width: 124px;
+    height: 118px;
+  }
+  .drum-body {
+    position: absolute;
+    bottom: 0;
+    left: 6%;
+    width: 88%;
+    height: 68%;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    transition: box-shadow 0.15s ease, filter 0.15s ease;
+  }
+  .drum-pad.left .drum-body {
+    background: linear-gradient(90deg, #00b4d8 0%, #90e0ef 50%, #00b4d8 100%);
+    border: 3px solid #0077b6;
+  }
+  .drum-pad.center .drum-body {
+    background: linear-gradient(90deg, #ff477e 0%, #ff85a2 50%, #ff477e 100%);
+    border: 4px solid #d6336c;
+  }
+  .drum-pad.right .drum-body {
+    background: linear-gradient(90deg, #8338ec 0%, #b5179e 50%, #8338ec 100%);
+    border: 3px solid #5a189a;
+  }
+  .drum-zigzag {
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      60deg,
+      rgba(255,255,255,0.28) 0px,
+      rgba(255,255,255,0.28) 12px,
+      transparent 12px,
+      transparent 24px
+    );
+  }
+  .drum-top {
+    position: absolute;
+    top: 8px;
+    left: 3%;
+    width: 94%;
+    height: 38%;
+    background: radial-gradient(circle, #fffdf7 45%, #ffe5ec 100%);
+    border-radius: 50%;
+    border: 3px solid #ffbe0b;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    transition: box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .drum-pad.center .drum-top {
+    border-width: 4px;
+    font-size: 26px;
+  }
+
+  .drum-pad.left.glow .drum-body {
+    box-shadow: 0 0 22px 7px rgba(0, 180, 216, 0.85), 0 0 40px 12px rgba(144, 224, 239, 0.55);
+    filter: brightness(1.22);
+  }
+  .drum-pad.left.glow .drum-top {
+    background: radial-gradient(circle, #ffffff 35%, #caf0f8 100%);
+    box-shadow: 0 0 18px 6px rgba(0, 180, 216, 0.95);
+    border-color: #90e0ef;
+  }
+
+  .drum-pad.center.glow .drum-body {
+    box-shadow: 0 0 26px 8px rgba(255, 71, 126, 0.9), 0 0 46px 14px rgba(255, 133, 162, 0.6);
+    filter: brightness(1.22);
+  }
+  .drum-pad.center.glow .drum-top {
+    background: radial-gradient(circle, #ffffff 35%, #ffc2d1 100%);
+    box-shadow: 0 0 20px 7px rgba(255, 71, 126, 0.95);
+    border-color: #fff3b0;
+  }
+
+  .drum-pad.right.glow .drum-body {
+    box-shadow: 0 0 22px 7px rgba(131, 56, 236, 0.85), 0 0 40px 12px rgba(199, 125, 255, 0.55);
+    filter: brightness(1.22);
+  }
+  .drum-pad.right.glow .drum-top {
+    background: radial-gradient(circle, #ffffff 35%, #e0aaff 100%);
+    box-shadow: 0 0 18px 6px rgba(157, 78, 221, 0.95);
+    border-color: #e0aaff;
+  }
+
+  .drum-progress-wrap {
+    width: 85%;
+    height: 14px;
+    background: #ffe5ec;
+    border-radius: 10px;
+    margin: 10px auto 4px;
+    overflow: hidden;
+    border: 2px solid #ffb3c6;
+  }
+  .drum-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ffbe0b, #ff477e);
+    transition: width 0.15s ease;
+  }
+  #drumCountText {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ff477e;
+  }
+
   .cake-box { font-size: 90px; cursor: pointer; margin: 15px 0; transition: transform 0.2s; }
   .cake-box:active { transform: scale(1.15); }
   .mic-bar-wrap {
@@ -91,6 +289,13 @@
   .badge {
     background: #fff0f5; border: 2px solid #ffb3c6; color: #d6336c;
     padding: 5px 12px; border-radius: 15px; font-size: 14px; font-weight: bold;
+  }
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
   }
   .hidden { display: none !important; }
 </style>
@@ -116,12 +321,58 @@
     <div id="photoStatus"></div>
   </div>
 
-  <button class="btn" onclick="startGame()">Играть! 🎈</button>
+  <div class="btn-group">
+    <button class="btn" onclick="startGame()">Играть! 🎈</button>
+    <button class="btn-secondary" onclick="startFreeDrumMode()">🥁 Просто стучать по барабанам</button>
+  </div>
 </div>
 
-<!-- Экран 2: Задуть свечку -->
+<!-- Экран 2: Барабанная установка -->
+<div id="drumScreen" class="screen hidden">
+  <h1 id="drumTitle">Весёлый оркестр! 🥁✨</h1>
+  <p id="drumDesc">Постучи по барабанам и звонкой тарелке для Анечки!</p>
+  
+  <div class="drum-kit">
+    <div class="cymbal-row">
+      <div class="cymbal-pad" id="cymbalPad" onpointerdown="hitInstrument(event, 'cymbal')">
+        <div class="cymbal-disc" id="cymbalTop">✨</div>
+        <div class="cymbal-stand"></div>
+      </div>
+    </div>
+
+    <div class="drums-row">
+      <div class="drum-pad side left" id="drumLeft" onpointerdown="hitInstrument(event, 'left')">
+        <div class="drum-body"><div class="drum-zigzag"></div></div>
+        <div class="drum-top" id="topLeft">🎵</div>
+      </div>
+
+      <div class="drum-pad center" id="drumCenter" onpointerdown="hitInstrument(event, 'center')">
+        <div class="drum-body"><div class="drum-zigzag"></div></div>
+        <div class="drum-top" id="topCenter">⭐</div>
+      </div>
+
+      <div class="drum-pad side right" id="drumRight" onpointerdown="hitInstrument(event, 'right')">
+        <div class="drum-body"><div class="drum-zigzag"></div></div>
+        <div class="drum-top" id="topRight">🎶</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drum-progress-wrap" id="drumProgressWrap">
+    <div class="drum-progress-bar" id="drumBar"></div>
+  </div>
+  <div id="drumCountText">Ударов: <span id="drumHits">0</span> / 20 🎶</div>
+
+  <div id="freeDrumControls" class="hidden" style="margin-top: 12px;">
+    <button class="btn" onclick="finishFreeDrumToCake()">К тортику со свечкой! 🎂</button>
+    <br>
+    <button class="btn-photo" onclick="location.reload()">🏠 В начало</button>
+  </div>
+</div>
+
+<!-- Экран 3: Задуть свечку -->
 <div id="cakeScreen" class="screen hidden">
-  <h1>Ура! Все шарики собраны!</h1>
+  <h1>Браво! Концерт удался!</h1>
   <p>Подуй в микрофон на телефон или нажми на тортик, чтобы задуть первую свечку Анечки!</p>
   <div class="cake-box" id="cakeEmoji" onclick="tapCandle()">🎂🕯️</div>
   <div id="micStatus">Подключаем микрофон...</div>
@@ -131,7 +382,7 @@
   <p style="font-size: 13px; color: #888;">(Или просто тапни по тортику 3 раза!)</p>
 </div>
 
-<!-- Экран 3: Финальная открытка -->
+<!-- Экран 4: Финальная открытка -->
 <div id="finalScreen" class="screen hidden">
   <div style="font-size: 45px;">🎉🥳💖</div>
   <h1>С Днём Рождения, Анечка!</h1>
@@ -144,13 +395,13 @@
     <span class="badge">👦 Братик Рома</span>
     <span class="badge">👵👴 Бабушка и Дедушка</span>
   </div>
-  <button class="btn" onclick="location.reload()">Сыграть ещё раз 🔄</button>
+  <div class="btn-group">
+    <button class="btn-secondary" onclick="openFreeDrumsFromFinal()">🥁 Ещё постучать по барабанам!</button>
+    <button class="btn" onclick="location.reload()">Сыграть с самого начала 🔄</button>
+  </div>
 </div>
 
 <script>
-  // Установка фонового фото:
-  // 1) Автоматически проверяет файл bg.jpg или bg.png рядом с index.html (удобно для GitHub Pages)
-  // 2) Позволяет выбрать любое фото прямо с телефона/ПК на стартовом экране
   const bgLayer = document.getElementById('bgLayer');
   const bgTint = document.getElementById('bgTint');
 
@@ -210,6 +461,77 @@
     osc.stop(audioCtx.currentTime + 0.12);
   }
 
+  function playInstrumentSound(type, step) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    if (type === 'cymbal') {
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.45);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.setValueAtTime(3200, now);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.38, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(now);
+
+      const chime = audioCtx.createOscillator();
+      const chimeGain = audioCtx.createGain();
+      chime.type = 'sine';
+      chime.frequency.setValueAtTime(1046.5, now);
+      chimeGain.gain.setValueAtTime(0.16, now);
+      chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      chime.connect(chimeGain);
+      chimeGain.connect(audioCtx.destination);
+      chime.start(now);
+      chime.stop(now + 0.4);
+      return;
+    }
+
+    const configs = {
+      left:   { startFreq: 260, endFreq: 95,  note: 523.25 },
+      center: { startFreq: 165, endFreq: 48,  note: 392.00 },
+      right:  { startFreq: 210, endFreq: 72,  note: 440.00 }
+    };
+    const cfg = configs[type] || configs.center;
+
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(cfg.startFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(cfg.endFreq, now + 0.24);
+    gain.gain.setValueAtTime(0.55, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.25);
+
+    const bell = audioCtx.createOscillator();
+    const bellGain = audioCtx.createGain();
+    bell.type = 'triangle';
+    bell.frequency.setValueAtTime(cfg.note, now);
+    bellGain.gain.setValueAtTime(0.18, now);
+    bellGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+    bell.connect(bellGain);
+    bellGain.connect(audioCtx.destination);
+    bell.start(now);
+    bell.stop(now + 0.3);
+  }
+
   function playHappyBirthday() {
     if (!audioCtx) return;
     const notes = [
@@ -233,16 +555,21 @@
   }
 
   let gameState = 'start';
+  let freeDrumMode = false;
   let score = 0;
   const targetScore = 10;
+  let drumHits = 0;
+  const targetDrumHits = 20;
   let items = [];
   let particles = [];
   let candleTaps = 0;
   let candleBlown = false;
   let micStream = null;
   let blowFrames = 0;
+  const glowTimers = {};
 
   const emojis = ['🎈', '🎁', '🧸', '🎀', '🦄', '🌟', '🍭', '🦆'];
+  const drumIcons = ['🎵', '🎶', '⭐', '💖', '🌟', '🎉', '🥁', '👑'];
 
   function spawnItem() {
     items.push({
@@ -271,12 +598,55 @@
 
   function startGame() {
     initAudio();
+    freeDrumMode = false;
     document.getElementById('startScreen').classList.add('hidden');
     document.getElementById('hud').style.display = 'block';
     gameState = 'playing';
     score = 0;
     items = [];
     for (let i = 0; i < 5; i++) spawnItem();
+  }
+
+  function startFreeDrumMode() {
+    initAudio();
+    freeDrumMode = true;
+    drumHits = 0;
+    document.getElementById('startScreen').classList.add('hidden');
+    setupDrumScreenUI(true);
+  }
+
+  function openFreeDrumsFromFinal() {
+    initAudio();
+    freeDrumMode = true;
+    drumHits = 0;
+    document.getElementById('finalScreen').classList.add('hidden');
+    setupDrumScreenUI(true);
+  }
+
+  function setupDrumScreenUI(isFree) {
+    gameState = 'drum';
+    items = [];
+    document.getElementById('hud').style.display = 'none';
+    document.getElementById('drumScreen').classList.remove('hidden');
+
+    if (isFree) {
+      document.getElementById('drumTitle').innerText = 'Свободная игра! 🥁✨';
+      document.getElementById('drumDesc').innerText = 'Стучи по барабанам и тарелке сколько угодно!';
+      document.getElementById('drumProgressWrap').classList.add('hidden');
+      document.getElementById('drumCountText').innerHTML = 'Сыграно ударов: <span id="drumHits">0</span> 🎶';
+      document.getElementById('freeDrumControls').classList.remove('hidden');
+    } else {
+      document.getElementById('drumTitle').innerText = 'Весёлый оркестр! 🥁✨';
+      document.getElementById('drumDesc').innerText = 'Постучи по барабанам и звонкой тарелке для Анечки!';
+      document.getElementById('drumProgressWrap').classList.remove('hidden');
+      document.getElementById('drumCountText').innerHTML = 'Ударов: <span id="drumHits">0</span> / 20 🎶';
+      document.getElementById('freeDrumControls').classList.add('hidden');
+    }
+  }
+
+  function finishFreeDrumToCake() {
+    document.getElementById('drumScreen').classList.add('hidden');
+    enterCakeStage();
   }
 
   function handleTap(clientX, clientY) {
@@ -291,7 +661,7 @@
         score++;
         document.getElementById('score').innerText = score;
         if (score >= targetScore) {
-          enterCakeStage();
+          enterDrumStage();
         } else {
           spawnItem();
         }
@@ -304,9 +674,72 @@
     handleTap(e.clientX, e.clientY);
   });
 
+  function enterDrumStage() {
+    freeDrumMode = false;
+    drumHits = 0;
+    setupDrumScreenUI(false);
+  }
+
+  function triggerGlow(el, key) {
+    el.classList.add('glow');
+    if (glowTimers[key]) clearTimeout(glowTimers[key]);
+    glowTimers[key] = setTimeout(() => {
+      el.classList.remove('glow');
+    }, 240);
+  }
+
+  function hitInstrument(e, type) {
+    if (gameState !== 'drum') return;
+    initAudio();
+    drumHits++;
+    playInstrumentSound(type, drumHits);
+
+    const targetEl = e.currentTarget;
+    triggerGlow(targetEl, type);
+
+    const rect = targetEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 3;
+    createParticles(cx, cy);
+
+    const icon = drumIcons[(drumHits - 1) % drumIcons.length];
+
+    if (type === 'cymbal') {
+      targetEl.classList.remove('cymbal-ringing');
+      void targetEl.offsetWidth;
+      targetEl.classList.add('cymbal-ringing');
+      document.getElementById('cymbalTop').innerText = icon;
+    } else {
+      targetEl.style.transform = 'scale(0.89)';
+      const topMap = { left: 'topLeft', center: 'topCenter', right: 'topRight' };
+      document.getElementById(topMap[type]).innerText = icon;
+      setTimeout(() => {
+        targetEl.style.transform = 'scale(1)';
+      }, 110);
+    }
+
+    if (freeDrumMode) {
+      document.getElementById('drumHits').innerText = drumHits;
+    } else {
+      document.getElementById('drumHits').innerText = Math.min(drumHits, targetDrumHits);
+      document.getElementById('drumBar').style.width = Math.min(100, (drumHits / targetDrumHits) * 100) + '%';
+
+      if (drumHits >= targetDrumHits) {
+        gameState = 'drum_done';
+        setTimeout(() => {
+          document.getElementById('drumScreen').classList.add('hidden');
+          enterCakeStage();
+        }, 450);
+      }
+    }
+  }
+
   function enterCakeStage() {
     gameState = 'cake';
-    document.getElementById('hud').style.display = 'none';
+    candleBlown = false;
+    candleTaps = 0;
+    blowFrames = 0;
+    document.getElementById('cakeEmoji').innerText = '🎂🕯️';
     document.getElementById('cakeScreen').classList.remove('hidden');
     startMicrophone();
   }
